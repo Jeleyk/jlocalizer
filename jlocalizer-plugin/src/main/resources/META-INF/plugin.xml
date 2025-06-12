@@ -1,0 +1,45 @@
+<idea-plugin>
+    <id>io.jlocalizer.jlocalizer-plugin</id>
+    <name>JLocalizer</name>
+    <vendor>Jeleyk</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>com.intellij.properties</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="LString File" implementationClass="io.jlocalizer.plugin.lang.LStringFileType"
+                  fieldName="INSTANCE" language="LString" extensions="lstring"/>
+        <lang.parserDefinition language="LString"
+                               implementationClass="io.jlocalizer.plugin.lang.LStringParserDefinition"/>
+        <multiHostInjector implementation="io.jlocalizer.plugin.lang.LStringInjector"/>
+        <annotator language="LString" implementationClass="io.jlocalizer.plugin.lang.psi.LStringAnnotator"/>
+
+        <fileBasedIndex implementation="io.jlocalizer.plugin.index.LKeyIndex"/>
+
+        <psi.referenceContributor language="JAVA" implementation="io.jlocalizer.plugin.lang.psi.LKeyReferenceContributor"/>
+        <referencesSearch implementation="io.jlocalizer.plugin.search.LKeyReferenceSearcher"/>
+
+        <lang.foldingBuilder language="JAVA" implementationClass="io.jlocalizer.plugin.renderer.LStringFoldingBuilder"/>
+        <codeInsight.inlayProvider language="JAVA"
+                                   implementationClass="io.jlocalizer.plugin.renderer.TranslationPreviewInlayProvider"/>
+        <postStartupActivity implementation="io.jlocalizer.plugin.config.ProjectLocalizationSetup"/>
+        <postStartupActivity implementation="io.jlocalizer.plugin.util.FoldingInlaySync"/>
+
+        <completion.contributor language="LString" order="first"
+                                 implementationClass="io.jlocalizer.plugin.completion.LKeyCompletionContributor"/>
+        <completion.contributor language="JAVA" order="first"
+                                 implementationClass="io.jlocalizer.plugin.completion.LParamCompletionContributor"/>
+        <completion.contributor language="JAVA" order="first" implementationClass="io.jlocalizer.plugin.completion.LStringSnippetContributor"/>
+        <completion.contributor language="JAVA" order="first" implementationClass="io.jlocalizer.plugin.completion.LParamSnippetContributor"/>
+        <!-- Inspections -->
+        <localInspection language="JAVA" implementationClass="io.jlocalizer.plugin.inspections.MissingKeyInspection" groupName="JLocalizer" enabledByDefault="true" level="WARNING"/>
+        <localInspection language="JAVA" implementationClass="io.jlocalizer.plugin.inspections.UnusedParamInspection" groupName="JLocalizer" enabledByDefault="true" level="WEAK_WARNING"/>
+        <localInspection language="JAVA" implementationClass="io.jlocalizer.plugin.inspections.ParameterMismatchInspection" groupName="JLocalizer" enabledByDefault="true" level="WARNING"/>
+        <!-- Tool Window: Translator Pane -->
+        <toolWindow id="Translations"
+                     anchor="right"
+                     factoryClass="io.jlocalizer.plugin.ui.TranslatorToolWindowFactory"
+                     secondary="true"/>
+    </extensions>
+</idea-plugin> 

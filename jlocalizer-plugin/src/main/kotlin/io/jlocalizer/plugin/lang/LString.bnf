@@ -1,0 +1,20 @@
+{
+  parserClass="io.jlocalizer.plugin.lang.parser.LStringParser"
+  psiClassPrefix="LString"
+  psiImplClassSuffix="Impl"
+  psiPackage="io.jlocalizer.plugin.lang.psi"
+  psiImplPackage="io.jlocalizer.plugin.lang.psi.impl"
+
+  elementTypeHolderClass="io.jlocalizer.plugin.lang.psi.LStringTypes"
+  elementTypeClass="io.jlocalizer.plugin.lang.psi.LStringElementType"
+  tokenTypeClass="io.jlocalizer.plugin.lang.psi.LStringTokenType"
+
+  psiImplUtilClass="io.jlocalizer.plugin.lang.psi.impl.LStringPsiImplUtil"
+}
+
+lstringFile ::= (full_key)*
+
+full_key ::= (KEY_PART | SEPARATOR)+ {
+    mixin="io.jlocalizer.plugin.lang.psi.impl.LStringKeyMixin"
+    implements="com.intellij.psi.PsiNamedElement"
+} 
